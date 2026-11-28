@@ -1,0 +1,15 @@
+# 依赖与构建产物
+node_modules/
+dist/
+dist-portable/
+release/
+build.log
+
+# 图标生成用的原始下载图
+.tmp-icon/
+
+# 系统与编辑器
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

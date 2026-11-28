@@ -1,0 +1,72 @@
+{
+  "name": "luogu-desktop",
+  "productName": "洛谷",
+  "version": "1.1.0",
+  "description": "洛谷桌面客户端（Electron 封装）",
+  "main": "src/main.js",
+  "author": {
+    "name": "queenie"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack": "node build/pack.js",
+    "dist": "electron-builder --win nsis",
+    "icons": "python build/make_icon.py"
+  },
+  "build": {
+    "appId": "cn.luogu.desktop",
+    "productName": "洛谷",
+    "copyright": "非官方客户端 · 页面内容版权归洛谷所有",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Luogu-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "洛谷",
+      "uninstallDisplayName": "洛谷",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "language": "2052",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "Luogu-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

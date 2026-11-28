@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>网络连接失败</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f7f9fc;
+        color: #1f2933;
+        font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .card {
+        width: 440px;
+        padding: 44px 40px 36px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 16px 48px rgba(31, 41, 51, 0.07), 0 1px 2px rgba(31, 41, 51, 0.04);
+        text-align: center;
+      }
+      .mark {
+        height: 52px;
+        width: auto;
+        margin-bottom: 22px;
+        opacity: 0.35;
+      }
+      h1 {
+        font-size: 19px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #111826;
+      }
+      p {
+        font-size: 13.5px;
+        line-height: 1.75;
+        color: #7b8794;
+        margin-bottom: 28px;
+      }
+      p code {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12.5px;
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: #f1f5f9;
+        color: #475569;
+      }
+      button {
+        width: 100%;
+        padding: 11px 0;
+        font-size: 14px;
+        font-family: inherit;
+        color: #fff;
+        background: #2b8fd6;
+        border: 0;
+        border-radius: 9px;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.06s ease;
+      }
+      button:hover {
+        background: #1f7cbf;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      .hint {
+        margin-top: 18px;
+        font-size: 11.5px;
+        color: #a8b2bd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img class="mark" src="assets/logo-mark.png" alt="" />
+      <h1>网络连接失败</h1>
+      <p>
+        没能连上 <code>www.luogu.com.cn</code>。<br />
+        请检查网络或代理设置，然后重试。
+      </p>
+      <button onclick="location.replace('https://www.luogu.com.cn/')">重新加载</button>
+      <div class="hint">也可以直接按 F5 刷新</div>
+    </div>
+  </body>
+</html>

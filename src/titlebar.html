@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>标题栏</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --line: #e9eef4;
+        --text: #334155;
+        --text-dim: #6b7a8d;
+        --icon: #64748b;
+        --hover: #f2f6fa;
+        --active: #e7eef6;
+        --close-hover: #e81123;
+        --brand: #2b8fd6;
+        --bar-h: 40px;
+      }
+      body.dark {
+        --bg: #1f2126;
+        --line: #2d3139;
+        --text: #e6eaf0;
+        --text-dim: #94a3b8;
+        --icon: #9aa6b6;
+        --hover: #2a2e36;
+        --active: #333944;
+        --close-hover: #e81123;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: var(--bar-h);
+        overflow: hidden;
+        background: var(--bg);
+        font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+        cursor: default;
+      }
+      .bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: var(--bar-h);
+        padding-left: 8px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        -webkit-app-region: drag;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+      .no-drag {
+        -webkit-app-region: no-drag;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        transition: background 0.15s ease;
+      }
+      .brand:hover {
+        background: var(--hover);
+      }
+      .brand:active {
+        background: var(--active);
+      }
+      .brand img {
+        height: 19px;
+        width: auto;
+        display: block;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 1px;
+        margin-left: 6px;
+      }
+      .nav button,
+      .brand {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--icon);
+        cursor: default;
+      }
+      .nav button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        transition: background 0.13s ease, color 0.13s ease, opacity 0.13s ease;
+      }
+      .nav button:hover:not(:disabled) {
+        background: var(--hover);
+        color: var(--text);
+      }
+      .nav button:active:not(:disabled) {
+        background: var(--active);
+      }
+      .nav button:disabled {
+        opacity: 0.3;
+      }
+      .nav svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .sep {
+        width: 1px;
+        height: 15px;
+        background: var(--line);
+        margin: 0 10px;
+        flex: 0 0 auto;
+      }
+
+      .title {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 12.5px;
+        line-height: var(--bar-h);
+        color: var(--text-dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding-right: 12px;
+        letter-spacing: 0.2px;
+      }
+
+      .ctrls {
+        display: flex;
+        align-items: stretch;
+        height: var(--bar-h);
+        flex: 0 0 auto;
+      }
+      .ctrls button {
+        width: 46px;
+        height: var(--bar-h);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        color: var(--icon);
+        cursor: default;
+        transition: background 0.12s ease, color 0.12s ease;
+      }
+      .ctrls button:hover {
+        background: var(--hover);
+        color: var(--text);
+      }
+      .ctrls button:active {
+        background: var(--active);
+      }
+      .ctrls #close:hover {
+        background: var(--close-hover);
+        color: #fff;
+      }
+      .ctrls #close:active {
+        background: #c50f1f;
+      }
+      .ctrls svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 1.35;
+        fill: none;
+        stroke-linecap: round;
+      }
+      #restore {
+        display: none;
+      }
+      body.maximized #restore {
+        display: block;
+      }
+      body.maximized #maximize {
+        display: none;
+      }
+
+      .progress {
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 2px;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      body.loading .progress {
+        opacity: 1;
+      }
+      .progress::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 34%;
+        border-radius: 2px;
+        background: linear-gradient(90deg, rgba(43, 143, 214, 0.15), var(--brand), rgba(43, 143, 214, 0.15));
+        animation: slide 1.05s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      @keyframes slide {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(320%);
+        }
+      }
+    </style>
+  </head>
+  <body class="loading">
+    <div class="bar">
+      <button class="brand no-drag" id="home" title="回到洛谷首页">
+        <img src="assets/logo-mark.png" alt="洛谷" />
+      </button>
+
+      <div class="nav no-drag">
+        <button id="back" title="后退（Alt+←）" disabled>
+          <svg viewBox="0 0 16 16"><path d="M9.6 3.6 4.6 8l5 4.4" /></svg>
+        </button>
+        <button id="forward" title="前进（Alt+→）" disabled>
+          <svg viewBox="0 0 16 16"><path d="M6.4 3.6 11.4 8l-5 4.4" /></svg>
+        </button>
+        <button id="reload" title="刷新（F5）">
+          <svg viewBox="0 0 16 16">
+            <path d="M12.7 6.3A5 5 0 1 0 13.1 8.7" />
+            <path d="M13 3.2v3.2H9.8" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sep"></div>
+      <div class="title" id="title">洛谷</div>
+
+      <div class="ctrls no-drag">
+        <button id="min" title="最小化">
+          <svg viewBox="0 0 16 16"><path d="M3.6 8h8.8" /></svg>
+        </button>
+        <button id="max" title="最大化">
+          <svg viewBox="0 0 16 16" id="maximize"><rect x="3.8" y="3.8" width="8.4" height="8.4" rx="1.6" /></svg>
+          <svg viewBox="0 0 16 16" id="restore">
+            <rect x="3.2" y="5.6" width="7.2" height="7.2" rx="1.4" />
+            <path d="M5.8 5.6V4.3c0-.7.6-1.3 1.3-1.3h4.6c.7 0 1.3.6 1.3 1.3v4.6c0 .7-.6 1.3-1.3 1.3h-1.3" />
+          </svg>
+        </button>
+        <button id="close" title="关闭">
+          <svg viewBox="0 0 16 16"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" /></svg>
+        </button>
+      </div>
+
+      <div class="progress"></div>
+    </div>
+
+    <script>
+      const api = window.luogu;
+      const el = {
+        title: document.getElementById("title"),
+        back: document.getElementById("back"),
+        forward: document.getElementById("forward"),
+        reload: document.getElementById("reload"),
+        home: document.getElementById("home"),
+        min: document.getElementById("min"),
+        max: document.getElementById("max"),
+        close: document.getElementById("close"),
+        body: document.body
+      };
+
+      function applyState(s) {
+        if (!s) return;
+        el.title.textContent = s.title || "洛谷";
+        document.title = s.title || "洛谷";
+        el.back.disabled = !s.canGoBack;
+        el.forward.disabled = !s.canGoForward;
+        el.body.classList.toggle("maximized", !!s.maximized);
+        el.body.classList.toggle("loading", !!s.loading);
+        el.body.classList.toggle("dark", s.theme === "dark");
+        el.max.title = s.maximized ? "还原" : "最大化";
+      }
+
+      api.onState(applyState);
+      api.ready();
+
+      el.back.onclick = () => api.back();
+      el.forward.onclick = () => api.forward();
+      el.reload.onclick = () => api.reload();
+      el.home.onclick = () => api.home();
+      el.min.onclick = () => api.minimize();
+      el.max.onclick = () => api.toggleMaximize();
+      el.close.onclick = () => api.close();
+    </script>
+  </body>
+</html>
